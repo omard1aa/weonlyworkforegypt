@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>We Only Work For Egypt</title>
+<meta name="description" content="A national movement for skilled engineers who love Egypt and want to help it rise — whether or not there's a dollar in it." />
+<meta property="og:title" content="We Only Work For Egypt" />
+<meta property="og:description" content="A home for skilled engineers who love Egypt — and want to help it rise, whether or not there's a dollar in it." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://weonlyworkforegypt.com" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --limestone:#ECE1C8;--limestone-lite:#F5EEDD;--ink:#241C15;--ink-soft:#4A3D2E;
+    --nile:#12595E;--nile-deep:#0C3E42;--gold:#B8860B;--gold-bright:#D6A526;
+    --flag-red:#9E2B25;--line:rgba(36,28,21,0.14);--shadow:rgba(36,28,21,0.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--limestone);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:radial-gradient(rgba(36,28,21,0.035) 1px, transparent 1px);background-size:4px 4px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* flag stripe */
+  .flag-stripe{position:relative;z-index:6;height:5px;width:100%;
+    background:linear-gradient(90deg,var(--flag-red) 0 33.33%,#F7F1E3 33.33% 66.66%,var(--ink) 66.66% 100%);}
+
+  /* top bar */
+  header.bar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;
+    padding:24px 28px;max-width:1080px;margin:0 auto;}
+  .wordmark{font-family:"Cinzel",serif;font-weight:700;letter-spacing:0.14em;font-size:15px;
+    text-transform:uppercase;color:var(--ink);}
+  .wordmark span{color:var(--gold)}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .lang-toggle{background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+    font-family:"Hanken Grotesk",sans-serif;font-weight:700;font-size:14px;min-width:42px;height:42px;
+    padding:0 10px;border-radius:2px;cursor:pointer;transition:background .18s,color .18s;}
+  .lang-toggle:hover{background:var(--ink);color:var(--limestone-lite)}
+  .lang-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  .btn{display:inline-block;font-weight:600;font-size:15px;letter-spacing:0.02em;text-decoration:none;
+    cursor:pointer;border:none;padding:13px 26px;border-radius:2px;
+    transition:transform .18s ease, background .18s ease, color .18s ease;}
+  .btn-primary{background:var(--nile);color:var(--limestone-lite)}
+  .btn-primary:hover{background:var(--nile-deep);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--limestone-lite)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  a{color:var(--nile)}
+
+  /* hero */
+  .hero{position:relative;padding:60px 0 96px;text-align:center;overflow:hidden}
+  .sun{position:absolute;left:50%;top:230px;transform:translateX(-50%);
+    width:min(760px,140vw);height:min(760px,140vw);border-radius:50%;
+    background:radial-gradient(circle at 50% 55%,rgba(214,165,38,0.28) 0%,rgba(214,165,38,0.16) 34%,
+      rgba(214,165,38,0.05) 55%,transparent 70%);z-index:0;pointer-events:none;}
+  .sun-line{position:absolute;left:50%;top:calc(230px + min(380px,70vw));transform:translateX(-50%);
+    width:min(720px,120vw);height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    z-index:0;opacity:.6;}
+  .eyebrow{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;
+    gap:14px;flex-wrap:wrap;font-size:13px;letter-spacing:0.28em;text-transform:uppercase;
+    font-weight:600;color:var(--ink-soft);margin-bottom:34px;}
+  .eb-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .eb-ar{font-family:"Cairo",sans-serif;letter-spacing:0;text-transform:none;color:var(--nile);
+    font-size:17px;font-weight:700}
+  .slogan{position:relative;z-index:2;font-family:"Cinzel",serif;font-weight:800;color:var(--ink);
+    font-size:clamp(44px,10vw,110px);line-height:0.98;letter-spacing:0.01em;}
+  .slogan .for{color:var(--gold);display:block}
+  .mission{position:relative;z-index:2;max-width:600px;margin:34px auto 40px;
+    font-size:clamp(18px,2.4vw,22px);color:var(--ink-soft);line-height:1.55;}
+  .hero-cta{position:relative;z-index:2;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:center}
+  .hero-note{position:relative;z-index:2;margin-top:22px;font-size:14px;color:var(--ink-soft);letter-spacing:.02em}
+  .hero-note b{color:var(--nile);font-weight:700}
+
+  /* manifesto */
+  .manifesto{padding:96px 0;position:relative}
+  .manifesto::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:60px;height:2px;background:var(--gold);}
+  .m-head{font-family:"Cinzel",serif;font-weight:600;text-align:center;
+    font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin-bottom:28px;}
+  .m-body{max-width:660px;margin:0 auto;text-align:center;font-size:clamp(18px,2.2vw,21px);
+    color:var(--ink-soft);line-height:1.72;}
+  .m-body strong{color:var(--ink);font-weight:600}
+
+  /* doors */
+  .doors{padding:20px 0 100px}
+  .section-label{text-align:center;font-size:13px;letter-spacing:0.28em;text-transform:uppercase;
+    font-weight:600;color:var(--gold);margin-bottom:12px;}
+  .section-title{font-family:"Cinzel",serif;font-weight:600;text-align:center;
+    font-size:clamp(26px,4vw,40px);margin-bottom:56px;}
+  .door-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  .door{background:var(--limestone-lite);padding:44px 40px;position:relative;transition:background .2s ease;}
+  .door:hover{background:#FBF6EA}
+  .door-verb{font-family:"Cinzel",serif;font-weight:700;font-size:13px;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--nile);margin-bottom:6px;}
+  .door h3{font-family:"Cinzel",serif;font-weight:600;font-size:27px;margin-bottom:14px;color:var(--ink);}
+  .door p{font-size:16.5px;color:var(--ink-soft);line-height:1.62}
+  .door .num{position:absolute;top:34px;right:38px;font-family:"Cinzel",serif;font-size:15px;
+    color:var(--gold);font-weight:600;opacity:.7;}
+
+  /* the bet */
+  .bet{background:var(--ink);color:var(--limestone-lite);padding:100px 0;position:relative;z-index:2}
+  .bet .wrap{max-width:760px;text-align:center}
+  .bet .section-label{color:var(--gold-bright)}
+  .bet h2{font-family:"Cinzel",serif;font-weight:600;font-size:clamp(30px,5vw,52px);line-height:1.08;
+    margin-bottom:26px;color:var(--limestone-lite);}
+  .bet h2 em{color:var(--gold-bright);font-style:normal}
+  .bet p{font-size:clamp(18px,2.3vw,21px);color:rgba(236,225,200,0.82);line-height:1.7;max-width:620px;margin:0 auto}
+
+  /* final */
+  .final{padding:110px 0;text-align:center;position:relative}
+  .final h2{font-family:"Cinzel",serif;font-weight:700;font-size:clamp(30px,5.6vw,60px);line-height:1.05;margin-bottom:16px;}
+  .final h2 .rise{color:var(--gold)}
+  .final .ar-line{font-size:clamp(20px,3vw,26px);color:var(--nile);margin-bottom:38px;font-weight:600}
+  .final-intro{max-width:560px;margin:0 auto 30px;font-size:clamp(16px,2.1vw,19px);color:var(--ink-soft);line-height:1.6}
+  .final .btn-primary{padding:17px 40px;font-size:17px}
+  .final .hero-note{margin-top:24px}
+  .join-block{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+  .join-or{font-size:13px;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase}
+  .email-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .email-form input{font-family:inherit;font-size:15px;padding:14px 18px;border:1.5px solid var(--line);
+    border-radius:2px;background:var(--limestone-lite);color:var(--ink);min-width:250px;}
+  .email-form input::placeholder{color:var(--ink-soft);opacity:.75}
+  .email-form input:focus{outline:none;border-color:var(--nile)}
+  .email-form input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* back a maker */
+  .maker{padding:20px 0 100px}
+  .maker-panel{background:var(--limestone-lite);border:1px solid var(--line);border-radius:4px;
+    padding:56px 48px;text-align:center;position:relative;overflow:hidden}
+  .maker-panel::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(184,134,11,0.09), transparent 60%);pointer-events:none}
+  .maker-pill{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+    color:var(--nile);border:1.5px solid var(--nile);border-radius:100px;padding:6px 16px;margin-bottom:22px;position:relative}
+  .maker-panel h2{font-family:"Cinzel",serif;font-weight:600;font-size:clamp(28px,4.4vw,44px);
+    margin-bottom:20px;line-height:1.1;position:relative}
+  .maker-panel p{max-width:640px;margin:0 auto;font-size:clamp(17px,2.2vw,20px);
+    color:var(--ink-soft);line-height:1.72;position:relative}
+  .maker-note{font-size:14px;color:var(--ink-soft);margin-top:22px;font-style:italic;position:relative;max-width:560px;margin-left:auto;margin-right:auto}
+  .lang-ar .maker-panel h2{font-family:"Reem Kufi",sans-serif;font-weight:700}
+  .lang-ar .maker-pill{letter-spacing:0}
+  .lang-ar .maker-note{font-style:normal}
+  /* prominent Arabic callout — shown in English mode for Arabic-first readers */
+  .maker-ar{direction:rtl;font-family:"Cairo",sans-serif;margin:28px auto 6px;max-width:640px;
+    background:rgba(18,89,94,0.06);border:1px solid rgba(18,89,94,0.20);border-radius:4px;
+    padding:26px 30px;position:relative;text-align:right}
+  .maker-ar h3{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(21px,3.2vw,29px);
+    color:var(--nile);margin-bottom:12px;line-height:1.25}
+  .maker-ar p{font-size:clamp(16px,2vw,19px);color:var(--ink);line-height:1.8;margin:0}
+  .lang-ar .maker-ar{display:none}
+
+  /* values */
+  .values{padding:20px 0 100px}
+  .value-list{max-width:760px;margin:44px auto 0}
+  .value-item{padding:22px 4px;border-top:1px solid var(--line);display:flex;gap:20px;align-items:baseline}
+  .value-item:last-child{border-bottom:1px solid var(--line)}
+  .value-num{font-family:"Cinzel",serif;color:var(--gold);font-weight:600;font-size:16px;flex:0 0 auto;min-width:26px}
+  .value-text{font-size:17px;color:var(--ink-soft);line-height:1.55}
+  .value-text b{font-weight:700;color:var(--ink)}
+  .lang-ar .value-num{font-family:"Reem Kufi",sans-serif}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:36px 0;position:relative;z-index:2}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .foot-mark{font-family:"Cinzel",serif;font-weight:700;letter-spacing:0.12em;font-size:14px;text-transform:uppercase}
+  .foot-mark span{color:var(--gold)}
+  .foot-url{font-size:14px;color:var(--ink-soft);letter-spacing:.03em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  .hero .slogan{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .hero .eyebrow{animation:fade 1s ease .15s both}
+  .hero .mission{animation:fade 1s ease .4s both}
+  .hero .hero-cta{animation:fade 1s ease .6s both}
+  .hero .hero-note{animation:fade 1s ease .75s both}
+  .sun{animation:sunrise 1.6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes sunrise{from{opacity:0;transform:translateX(-50%) translateY(80px)}to{opacity:1;transform:translateX(-50%)}}
+
+  /* ---------- Arabic mode ---------- */
+  .lang-ar body,.lang-ar{font-family:"Cairo",sans-serif;}
+  .lang-ar .slogan,.lang-ar .m-head,.lang-ar .section-title,.lang-ar .door h3,.lang-ar .door-verb,
+  .lang-ar .bet h2,.lang-ar .final h2,.lang-ar .wordmark,.lang-ar .foot-mark{
+    font-family:"Reem Kufi",sans-serif;font-weight:700;}
+  .lang-ar .eyebrow,.lang-ar .section-label,.lang-ar .door-verb,.lang-ar .wordmark,
+  .lang-ar .foot-mark,.lang-ar .join-or{letter-spacing:0;text-transform:none;}
+  .lang-ar .slogan{letter-spacing:0;line-height:1.14;}
+  .lang-ar .door h3{font-size:29px}
+  .lang-ar .door .num{right:auto;left:38px}
+  .lang-ar .ar-line{font-family:"Cinzel",serif;font-weight:600}
+
+  @media (max-width:720px){
+    .door-grid{grid-template-columns:1fr}
+    .door{padding:36px 28px}
+    header.bar{padding:16px 20px;flex-wrap:wrap;gap:12px}
+    .wordmark{font-size:12px}
+    .hero{padding:34px 0 70px}
+    .sun{top:200px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="flag-stripe" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wordmark" id="wm">We Only Work <span>For Egypt</span></div>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">ع</button>
+    <a href="#join" class="btn btn-ghost" id="navjoin">Join</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="sun"></div>
+  <div class="sun-line"></div>
+  <div class="wrap">
+    <div class="eyebrow" id="eyebrow">A national movement for Egypt's engineers <span class="eb-dot"></span> <span class="eb-ar">نعمل من أجل مصر</span></div>
+    <h1 class="slogan" id="slogan"><span id="slogan-a">We Only Work</span><span class="for" id="slogan-b">For Egypt</span></h1>
+    <p class="mission" id="mission">A home for skilled engineers who love Egypt — and want to help it rise, whether or not there's a dollar in it.</p>
+    <div class="hero-cta">
+      <a href="#join" class="btn btn-primary" id="cta1">Join the movement</a>
+      <a href="#doors" class="btn btn-ghost" id="cta2">See how you can help</a>
+    </div>
+    <p class="hero-note" id="hnote">We're gathering the <b>founding circle</b> now.</p>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <h2 class="m-head" id="mhead">You already feel it.</h2>
+    <p class="m-body" id="mbody">Somewhere between the standups and the deadlines, a quiet thought keeps returning — that all of this skill could be building something back home. <strong>You're not alone in it.</strong> Thousands of us carry the same pull, and the same question: where do I even start? This is where. A community of Egyptian engineers turning love for our country into something real.</p>
+  </div>
+</section>
+
+<section class="doors" id="doors">
+  <div class="wrap">
+    <p class="section-label" id="dlabel">Our mission — four paths</p>
+    <h2 class="section-title" id="dtitle">How we lift Egypt</h2>
+    <div class="door-grid">
+      <div class="door reveal">
+        <span class="num" id="d1n">01</span>
+        <div class="door-verb" id="d1v">Work</div>
+        <h3 id="d1h">Work for Egypt</h3>
+        <p id="d1p">Bring your experience home. Join an Egyptian company or startup that needs exactly what you've learned out there.</p>
+      </div>
+      <div class="door reveal">
+        <span class="num" id="d2n">02</span>
+        <div class="door-verb" id="d2v">Teach</div>
+        <h3 id="d2h">Teach Egypt</h3>
+        <p id="d2p">Seniors in the world's biggest companies, lift the young. A few hours a month can change a junior's whole trajectory — and you keep your job.</p>
+      </div>
+      <div class="door reveal">
+        <span class="num" id="d3n">03</span>
+        <div class="door-verb" id="d3v">Back</div>
+        <h3 id="d3h">Back Egypt</h3>
+        <p id="d3p">Invest in the makers no one sees — the craftsperson with real skill but no capital and no spotlight. Not millionaires backing unicorns; everyday Egyptians backing real people.</p>
+      </div>
+      <div class="door reveal">
+        <span class="num" id="d4n">04</span>
+        <div class="door-verb" id="d4v">Build</div>
+        <h3 id="d4h">Build for Egypt</h3>
+        <p id="d4p">Spark the next founders. Encourage and stand beside young Egyptians who dare to start their own — so no good idea dies for lack of belief.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="maker">
+  <div class="wrap">
+    <div class="maker-panel reveal">
+      <span class="maker-pill" id="bmpill">Coming in Phase 2</span>
+      <h2 id="bmh2">Back a Maker</h2>
+      <div class="maker-ar" dir="rtl">
+        <h3>ادعم صنايعي — لأصحاب المشاريع الصغيرة</h3>
+        <p>هدفنا بسيط: نوصّل أصحاب المشاريع الصغيرة والصنايعية الموهوبين اللي محتاجين دفعة صغيرة — <b>مش ملايين</b> — بناس عاديين عندهم شوية فلوس يقدروا يساعدوا بيها. حد عنده الموهبة، وحد عنده الدعم البسيط، وإحنا بنجمعهم مع بعض. دعم بإيمان، مش بحثًا عن مكسب.</p>
+      </div>
+      <p id="bmp">Phase 2's aim is simple: connect young business owners and gifted makers who need a small push — not millions — with everyday Egyptians who have a little to spare and want to back real people. A modest amount, given with belief, can change a life. You back a maker; you receive their craft.</p>
+      <p class="maker-note" id="bmnote">We introduce and tell the story — money is always handled through trusted, licensed channels, never by us.</p>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <p class="section-label" id="vlabel">What we believe</p>
+    <h2 class="section-title" id="vtitle">Our values</h2>
+    <div class="value-list">
+      <div class="value-item"><span class="value-num" id="vn1">1</span><span class="value-text" id="v1"><b>Pride over paycheck.</b> We help because we love Egypt — dollar or no dollar.</span></div>
+      <div class="value-item"><span class="value-num" id="vn2">2</span><span class="value-text" id="v2"><b>A home, not a job board.</b> Community first. No one who loves Egypt builds alone.</span></div>
+      <div class="value-item"><span class="value-num" id="vn3">3</span><span class="value-text" id="v3"><b>Belief, not returns.</b> We back people because we believe in them — not to extract from them.</span></div>
+      <div class="value-item"><span class="value-num" id="vn4">4</span><span class="value-text" id="v4"><b>Egypt first.</b> Hire, back, and choose Egyptian. We build up — never tear down.</span></div>
+      <div class="value-item"><span class="value-num" id="vn5">5</span><span class="value-text" id="v5"><b>Stay or leave, you belong.</b> From Cairo or California, your skill serves Egypt.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bet">
+  <div class="wrap">
+    <p class="section-label" id="betlabel">Why this, why now</p>
+    <h2 id="beth2">Pride over <em>paycheck</em>.</h2>
+    <p id="betp">Let's be honest — contributing to Egypt won't always pay in dollars. That's the point. This is for the ones who'd do it anyway, because building your country is its own reward, and belonging to something bigger outlasts any salary.</p>
+  </div>
+</section>
+
+<section class="final" id="join">
+  <div class="wrap">
+    <h2 id="finalh2">Egypt <span class="rise">rises</span> when we decide it does.</h2>
+    <p class="ar-line" id="arline" dir="auto">مصر ترتفع حين نقرّر</p>
+    <p class="final-intro" id="fintro">We're starting with a small founding circle — seniors, managers, and supporters who want to help build this. If that's you, come in.</p>
+    <div class="join-block">
+      <a href="#https://t.me/+hQJXPSx-Oa5mNTRk" class="btn btn-primary" id="joinbtn">Join the founding circle</a>
+      <span class="join-or" id="joinor">or</span>
+      <form class="email-form" name="founding-circle" method="POST" data-netlify="true">
+        <input type="email" name="email" id="emailin" placeholder="Your email, to stay looped in" required aria-label="Your email address" />
+        <button type="submit" class="btn btn-ghost" id="emailbtn">Keep me posted</button>
+      </form>
+    </div>
+    <p class="hero-note" id="fnote">A private circle for now — the wider movement grows from here.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-mark" id="footmark">We Only Work <span>For Egypt</span></div>
+    <div class="foot-url">weonlyworkforegypt.com</div>
+  </div>
+</footer>
+
+<script>
+  const T = {
+    wm:        {en:'We Only Work <span>For Egypt</span>', ar:'إحنا بنشتغل <span>لمصر</span>'},
+    footmark:  {en:'We Only Work <span>For Egypt</span>', ar:'إحنا بنشتغل <span>لمصر</span>'},
+    navjoin:   {en:'Join', ar:'انضم'},
+    eyebrow:   {en:"A national movement for Egypt's engineers <span class='eb-dot'></span> <span class='eb-ar'>نعمل من أجل مصر</span>", ar:'حركة وطنية لمهندسي مصر'},
+    'slogan-a':{en:'We Only Work', ar:'إحنا بنشتغل'},
+    'slogan-b':{en:'For Egypt', ar:'لمصر'},
+    mission:   {en:"A home for skilled engineers who love Egypt — and want to help it rise, whether or not there's a dollar in it.",
+                ar:'بيت لكل مهندس شاطر بيحب مصر وعايز يشوفها بتعلى — سواء كان في دولار من ورا ده ولا لأ.'},
+    cta1:      {en:'Join the movement', ar:'انضم للحركة'},
+    cta2:      {en:'See how you can help', ar:'شوف تقدر تساعد إزاي'},
+    hnote:     {en:"We're gathering the <b>founding circle</b> now.", ar:'بنكوّن <b>الدايرة المؤسِّسة</b> دلوقتي.'},
+    mhead:     {en:'You already feel it.', ar:'إنت حاسس بيها من زمان.'},
+    mbody:     {en:"Somewhere between the standups and the deadlines, a quiet thought keeps returning — that all of this skill could be building something back home. <strong>You're not alone in it.</strong> Thousands of us carry the same pull, and the same question: where do I even start? This is where. A community of Egyptian engineers turning love for our country into something real.",
+                ar:'في وسط الشغل والمواعيد النهائية، بيفضل يرجعلك تفكير هادي — إن كل الشطارة دي ممكن تبني بيها حاجة في بلدك. <strong>إنت مش لوحدك في ده.</strong> آلاف مننا شايلين نفس الإحساس، ونفس السؤال: أبدأ منين؟ من هنا. مجتمع من المهندسين المصريين بيحوّل حبه لبلده لحاجة حقيقية.'},
+    dlabel:    {en:'Our mission — four paths', ar:'مهمتنا — أربع طرق'},
+    dtitle:    {en:'How we lift Egypt', ar:'إزاي بنعلّي مصر'},
+    d1n:{en:'01',ar:'٠١'}, d2n:{en:'02',ar:'٠٢'}, d3n:{en:'03',ar:'٠٣'}, d4n:{en:'04',ar:'٠٤'},
+    d1v:{en:'Work',ar:'اشتغل'}, d1h:{en:'Work for Egypt',ar:'اشتغل لمصر'},
+    d1p:{en:"Bring your experience home. Join an Egyptian company or startup that needs exactly what you've learned out there.",
+         ar:'رجّع خبرتك لبلدك. اشتغل لشركة أو ستارت أب مصري محتاج بالظبط اللي إنت اتعلمته برّه.'},
+    d2v:{en:'Teach',ar:'علّم'}, d2h:{en:'Teach Egypt',ar:'علّم مصر'},
+    d2p:{en:"Seniors in the world's biggest companies, lift the young. A few hours a month can change a junior's whole trajectory — and you keep your job.",
+         ar:'الكبار في أكبر شركات العالم، بيرفعوا الصغيّرين. كام ساعة في الشهر ممكن تغيّر مستقبل مهندس صغير بالكامل — وإنت محتفظ بشغلك.'},
+    d3v:{en:'Back',ar:'ادعم'}, d3h:{en:'Back Egypt',ar:'ادعم مصر'},
+    d3p:{en:'Invest in the makers no one sees — the craftsperson with real skill but no capital and no spotlight. Not millionaires backing unicorns; everyday Egyptians backing real people.',
+         ar:'استثمر في المواهب اللي محدش شايفها — الصنايعي الشاطر اللي عنده موهبة بس مافيش فلوس ولا حد واخد باله منه. مش مليونيرات بيدعموا شركات كبيرة؛ مصريين عاديين بيدعموا ناس حقيقية.'},
+    d4v:{en:'Build',ar:'ابنِ'}, d4h:{en:'Build for Egypt',ar:'ابنِ لمصر'},
+    d4p:{en:'Spark the next founders. Encourage and stand beside young Egyptians who dare to start their own — so no good idea dies for lack of belief.',
+         ar:'اشعل المؤسِّسين الجُدد. شجّع ووقف جنب الشباب المصري اللي بيجرؤ يبدأ مشروعه — عشان مافيش فكرة حلوة تموت من قلة الدعم.'},
+    bmpill:    {en:'Coming in Phase 2', ar:'جايّة في المرحلة الثانية'},
+    bmh2:      {en:'Back a Maker', ar:'ادعم صنايعي'},
+    bmp:       {en:"Phase 2's aim is simple: connect young business owners and gifted makers who need a small push — not millions — with everyday Egyptians who have a little to spare and want to back real people. A modest amount, given with belief, can change a life. You back a maker; you receive their craft.",
+                ar:'هدف المرحلة الثانية بسيط: نوصّل أصحاب المشاريع الصغيرة والصنايعية الموهوبين اللي محتاجين دفعة صغيرة — مش ملايين — بمصريين عاديين عندهم شوية يقدّموها وعايزين يدعموا ناس حقيقية. مبلغ بسيط، بيتقدّم بإيمان، ممكن يغيّر حياة. إنت بتدعم صنايعي؛ وبتاخد من شغل إيده.'},
+    bmnote:    {en:'We introduce and tell the story — money is always handled through trusted, licensed channels, never by us.',
+                ar:'إحنا بنعرّف ونحكي الحكاية — الفلوس دايمًا بتتحرّك من خلال قنوات موثوقة ومرخّصة، مش عن طريقنا أبدًا.'},
+    vlabel:    {en:'What we believe', ar:'اللي بنؤمن بيه'},
+    vtitle:    {en:'Our values', ar:'قيمنا'},
+    vn1:{en:'1',ar:'١'}, vn2:{en:'2',ar:'٢'}, vn3:{en:'3',ar:'٣'}, vn4:{en:'4',ar:'٤'}, vn5:{en:'5',ar:'٥'},
+    v1:{en:'<b>Pride over paycheck.</b> We help because we love Egypt — dollar or no dollar.',
+        ar:'<b>الفخر أهم من الفلوس.</b> بنساعد عشان بنحب مصر — في دولار أو مافيش.'},
+    v2:{en:'<b>A home, not a job board.</b> Community first. No one who loves Egypt builds alone.',
+        ar:'<b>بيت، مش موقع وظايف.</b> المجتمع الأول. محدش بيحب مصر بيبني لوحده.'},
+    v3:{en:'<b>Belief, not returns.</b> We back people because we believe in them — not to extract from them.',
+        ar:'<b>دعم، مش مكسب.</b> بندعم الناس عشان بنؤمن بيهم — مش عشان ناخد منهم.'},
+    v4:{en:'<b>Egypt first.</b> Hire, back, and choose Egyptian. We build up — never tear down.',
+        ar:'<b>مصر الأول.</b> وظّف، ادعم، واختار مصري. بنبني — مش بنهدّ.'},
+    v5:{en:'<b>Stay or leave, you belong.</b> From Cairo or California, your skill serves Egypt.',
+        ar:'<b>سواء فضلت أو مشيت، إنت مننا.</b> من القاهرة أو من كاليفورنيا، شطارتك بتخدم مصر.'},
+    betlabel:  {en:'Why this, why now', ar:'ليه ده، وليه دلوقتي'},
+    beth2:     {en:'Pride over <em>paycheck</em>.', ar:'الفخر أهم من <em>الفلوس</em>.'},
+    betp:      {en:"Let's be honest — contributing to Egypt won't always pay in dollars. That's the point. This is for the ones who'd do it anyway, because building your country is its own reward, and belonging to something bigger outlasts any salary.",
+                ar:'نبقى صرحا — إنك تساعد مصر مش دايمًا هيجيب دولار. وده بالظبط المقصود. ده لناس هيعملوها برضه، عشان إنك تبني بلدك ده مكسب في حد ذاته، والانتماء لحاجة أكبر بيفضل بعد ما أي مرتب يروح.'},
+    finalh2:   {en:'Egypt <span class="rise">rises</span> when we decide it does.', ar:'مصر <span class="rise">بتعلى</span> لما إحنا نقرّر.'},
+    arline:    {en:'مصر ترتفع حين نقرّر', ar:'Egypt rises when we decide it does.'},
+    fintro:    {en:"We're starting with a small founding circle — seniors, managers, and supporters who want to help build this. If that's you, come in.",
+                ar:'بنبدأ بدايرة مؤسِّسة صغيرة — كبار ومديرين وناس عايزة تساعد في بناء ده. لو ده إنت، اتفضل.'},
+    joinbtn:   {en:'Join the founding circle', ar:'انضم للدايرة المؤسِّسة'},
+    joinor:    {en:'or', ar:'أو'},
+    emailin:   {en:'Your email, to stay looped in', ar:'إيميلك، عشان تفضل على تواصل', ph:true},
+    emailbtn:  {en:'Keep me posted', ar:'خليني على اطلاع'},
+    fnote:     {en:'A private circle for now — the wider movement grows from here.',
+                ar:'دايرة خاصة دلوقتي — والحركة الأكبر بتكبر من هنا.'},
+  };
+
+  let lang = 'en';
+  function setLang(l){
+    lang = l;
+    const html = document.documentElement;
+    html.setAttribute('lang', l);
+    html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    html.classList.toggle('lang-ar', l === 'ar');
+    for (const id in T){
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const val = T[id][l];
+      if (T[id].ph) el.setAttribute('placeholder', val);
+      else el.innerHTML = val;
+    }
+    document.getElementById('lang-toggle').textContent = (l === 'en') ? 'ع' : 'EN';
+  }
+  document.getElementById('lang-toggle').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'), (i%2)*90); io.unobserve(e.target); }
+    });
+  },{threshold:0.2});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
